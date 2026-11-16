@@ -86,6 +86,16 @@ export default async function LocaleLayout({
           data-o="cmvmkuqz3000030546qz4l34u.CgOcjo9e8kzPoo6d"
           strategy="afterInteractive"
         />
+        {/* Newsletter embed. Deliberately no data-auto-form: it would mount a
+            form next to the injected <script> rather than where we want one.
+            Footer and pop-up call mount()/open() themselves instead. The embed
+            picks its copy language from <html lang>. */}
+        <Script
+          src="https://superhoreca.app/embed/bar-bassie/newsletter"
+          data-theme="dark"
+          data-color="#E036B7"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )

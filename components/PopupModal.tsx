@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { useTranslations, useLocale } from "next-intl"
 import { Modal } from "@/components/ui/Modal"
 import { Icon } from "@/components/ui/Icon"
+import { NewsletterLink } from "@/components/NewsletterSignup"
 import type { Popup } from "@/lib/popup"
 import type { Locale } from "@/lib/i18n"
 import { cn } from "@/lib/cn"
@@ -18,6 +19,7 @@ export function PopupModal({
   onClose: () => void
 }) {
   const t = useTranslations("popup")
+  const tNewsletter = useTranslations("newsletter")
   const locale = useLocale() as Locale
   const [imageFailed, setImageFailed] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -70,7 +72,7 @@ export function PopupModal({
           autoPlay
           controls
           playsInline
-          className="block h-auto max-h-[85vh] w-auto max-w-[90vw] object-contain"
+          className="block h-auto max-h-[78vh] w-auto max-w-[90vw] object-contain"
         />
       ) : showPoster ? (
         // Real poster artwork. Using <img> so we can detect 404 and gracefully
@@ -90,7 +92,7 @@ export function PopupModal({
               src={popup.image}
               alt={popup.imageAlt[locale]}
               onError={() => setImageFailed(true)}
-              className="block h-auto max-h-[85vh] w-auto max-w-[90vw] object-contain"
+              className="block h-auto max-h-[78vh] w-auto max-w-[90vw] object-contain"
             />
             {/* Play affordance overlaid on the poster. */}
             <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -102,7 +104,7 @@ export function PopupModal({
         ) : hasDetail ? (
           // Poster with a details panel. The control sits BELOW the artwork so
           // it never covers any of the poster's own type.
-          <div className="flex max-h-[85vh] flex-col">
+          <div className="flex max-h-[78vh] flex-col">
             {page === 0 ? (
               <>
                 <button
@@ -119,7 +121,7 @@ export function PopupModal({
                     src={popup.image}
                     alt={popup.imageAlt[locale]}
                     onError={() => setImageFailed(true)}
-                    className="block h-auto max-h-[calc(85vh-3.25rem)] w-auto max-w-[90vw] object-contain"
+                    className="block h-auto max-h-[calc(78vh-3.25rem)] w-auto max-w-[90vw] object-contain"
                   />
                 </button>
                 <button
@@ -150,7 +152,7 @@ export function PopupModal({
                   src={popup.image2}
                   alt={popup.imageAlt[locale]}
                   onError={() => setImageFailed(true)}
-                  className="block h-auto max-h-[calc(85vh-3.25rem)] w-auto max-w-[90vw] object-contain"
+                  className="block h-auto max-h-[calc(78vh-3.25rem)] w-auto max-w-[90vw] object-contain"
                 />
                 <button
                   type="button"
@@ -181,7 +183,7 @@ export function PopupModal({
             src={popup.image}
             alt={popup.imageAlt[locale]}
             onError={() => setImageFailed(true)}
-            className="block h-auto max-h-[85vh] w-auto max-w-[90vw] object-contain"
+            className="block h-auto max-h-[78vh] w-auto max-w-[90vw] object-contain"
           />
         )
       ) : (
@@ -189,6 +191,14 @@ export function PopupModal({
         // structured fields. Used until the real poster lands in /public/popup/.
         <FallbackCard popup={popup} locale={locale} />
       )}
+
+      {/* Newsletter sign-up on every pop-up, under the artwork so it never
+          covers the poster. Renders nothing until the embed has loaded. */}
+      <div className="border-t border-white/15 bg-black">
+        <NewsletterLink className="font-subtitle flex w-full items-center justify-center px-4 py-3 text-[10px] tracking-[0.2em] text-white/75 uppercase transition hover:text-white md:text-xs">
+          {tNewsletter("popupCta")}
+        </NewsletterLink>
+      </div>
     </Modal>
   )
 }
@@ -196,7 +206,7 @@ export function PopupModal({
 function FallbackCard({ popup, locale }: { popup: Popup; locale: Locale }) {
   return (
     <div
-      className="relative flex max-h-[85vh] w-[88vw] max-w-md flex-col items-center overflow-hidden text-center"
+      className="relative flex max-h-[78vh] w-[88vw] max-w-md flex-col items-center overflow-hidden text-center"
       style={{
         background: "radial-gradient(circle at top, #ffd84d 0%, #f4c020 45%, #e09a1c 100%)",
       }}

@@ -86,5 +86,9 @@
     "play": "Lire la vidéo",
     "moreInfo": "Plus d’infos",
     "back": "Retour"
+  },
+  "newsletter": {
+    "label": "Newsletter",
+    "popupCta": "Inscrivez-vous à notre newsletter"
   }
 }

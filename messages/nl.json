@@ -86,5 +86,9 @@
     "play": "Video afspelen",
     "moreInfo": "Meer info",
     "back": "Terug"
+  },
+  "newsletter": {
+    "label": "Nieuwsbrief",
+    "popupCta": "Schrijf je in voor onze nieuwsbrief"
   }
 }

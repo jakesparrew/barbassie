@@ -4,6 +4,7 @@ import { useTranslations, useLocale } from "next-intl"
 import { Icon } from "@/components/ui/Icon"
 import { CONTACT, instagramUrl, mailtoUrl, whatsappUrl } from "@/lib/contact"
 import { legalSlugs, getLegalDoc } from "@/lib/content"
+import { NewsletterSignup } from "@/components/NewsletterSignup"
 
 export function Footer() {
   const t = useTranslations()
@@ -77,6 +78,11 @@ export function Footer() {
           </a>
         </div>
       </div>
+      <NewsletterSignup
+        label={t("newsletter.label")}
+        className="mx-auto mt-12 flex max-w-sm flex-col items-center text-center [&_.ssn-form]:w-full"
+      />
+
       {/* Legal documents. Titles come from content/legal.json so the labels
           and the pages can never drift apart. */}
       <nav className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
