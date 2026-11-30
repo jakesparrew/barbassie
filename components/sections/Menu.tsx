@@ -8,14 +8,15 @@ import { RevealOnView } from "@/components/ui/RevealOnView"
 // panels[0] = front cover (the burgundy / green hand-cut artwork) shown on the
 // card; panels[1..] = the readable menu columns shown, in order, in the modal
 // (all pages of the extracted PDF — page 1 columns then page 2 columns).
+// Cocktails lead, then the rest in printed order. panel-3 is blank in the
+// source PDF (the fold's back flap), so it is extracted but never shown.
 const drinksPanels = [
   "/menu/drinks/cover.jpg", // burgundy cover artwork
-  "/menu/drinks/panel-1.jpg",
-  "/menu/drinks/panel-2.jpg",
-  "/menu/drinks/panel-3.jpg",
-  "/menu/drinks/panel-4.jpg",
-  "/menu/drinks/panel-5.jpg",
-  "/menu/drinks/panel-6.jpg",
+  "/menu/drinks/panel-5.jpg", // signature cocktails + mocktails + classics
+  "/menu/drinks/panel-1.jpg", // fresh & warm, coffee, sparkling
+  "/menu/drinks/panel-2.jpg", // wine
+  "/menu/drinks/panel-4.jpg", // beer
+  "/menu/drinks/panel-6.jpg", // strong & apero
 ]
 const foodPanels = [
   "/menu/food/cover.jpg", // green cover artwork
