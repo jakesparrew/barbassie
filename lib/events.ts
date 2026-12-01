@@ -11,11 +11,22 @@ export type EventItem = {
   image: string
   video?: string
   image2?: string
+  /** External link the poster opens, e.g. a sign-up form. */
+  href?: string
+  /**
+   * Pop-up only. Kept out of the carousel entirely — while it runs and after
+   * it ends — for one-off campaigns that should not become part of the
+   * venue's history.
+   */
+  popupOnly?: boolean
   dateStart: string
   dateEnd: string
 }
 
 export const allEvents = eventsData as EventItem[]
+
+/** What the carousel shows: everything except pop-up-only campaigns. */
+export const carouselEvents = allEvents.filter((event) => !event.popupOnly)
 
 /**
  * Two states only: an event is "finished" once today is past its end date,
@@ -60,6 +71,7 @@ export const eventToPopup = (event: EventItem): Popup => {
     image: event.image,
     video: event.video,
     image2: event.image2,
+    href: event.href,
     imageAlt: { en: alt, nl: alt, fr: alt },
     dateStart: event.dateStart,
     dateEnd: event.dateEnd,

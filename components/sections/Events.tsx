@@ -4,7 +4,13 @@ import { useState, useMemo, useRef } from "react"
 import { useTranslations, useLocale } from "next-intl"
 import { todayBrussels } from "@/lib/dates"
 import { cn } from "@/lib/cn"
-import { allEvents, getStatus, featuredEventIndex, eventToPopup, type EventItem } from "@/lib/events"
+import {
+  carouselEvents,
+  getStatus,
+  featuredEventIndex,
+  eventToPopup,
+  type EventItem,
+} from "@/lib/events"
 import { PopupModal } from "@/components/PopupModal"
 import { Icon } from "@/components/ui/Icon"
 
@@ -29,7 +35,7 @@ export function Events() {
 
   // Auto-center on the next upcoming event (falls back to the most recently
   // finished one when nothing is ahead).
-  const events = allEvents
+  const events = carouselEvents
   const initialIndex = useMemo(() => {
     const idx = featuredEventIndex(events, today)
     return idx >= 0 ? idx : 0

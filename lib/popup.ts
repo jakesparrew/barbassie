@@ -11,6 +11,8 @@ export type Popup = {
   video?: string
   /** Optional second poster, shown when the viewer clicks through for details. */
   image2?: string
+  /** Optional external link the poster opens instead of closing (sign-up form, ticket page). */
+  href?: string
   imageAlt: LocalizedString
   dateStart: string
   dateEnd: string

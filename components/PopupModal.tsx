@@ -32,9 +32,11 @@ export function PopupModal({
   const showPoster = popup.kind === "poster" && !imageFailed
   const hasVideo = Boolean(popup.video)
   const hasDetail = Boolean(popup.image2)
-  // A click starts the video, or advances to the details panel when there is
-  // one. Only on the last panel does a click dismiss the modal.
-  const closeOnContent = showPoster && !hasVideo && !playing && !(hasDetail && page === 0)
+  const hasLink = Boolean(popup.href)
+  // A click starts the video, advances to the details panel, or follows the
+  // poster's link. Only when it does none of those does it dismiss the modal.
+  const closeOnContent =
+    showPoster && !hasVideo && !hasLink && !playing && !(hasDetail && page === 0)
 
   // Rewind back to the poster whenever the modal is dismissed so the next
   // open starts fresh.
@@ -77,7 +79,25 @@ export function PopupModal({
       ) : showPoster ? (
         // Real poster artwork. Using <img> so we can detect 404 and gracefully
         // swap to the fallback card without a runtime crash.
-        hasVideo ? (
+        hasLink ? (
+          // The poster has its own call to action baked into the artwork, so
+          // the whole image is the link. Opens in a new tab to keep the site.
+          <a
+            href={popup.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="block"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- need onError + intrinsic size */}
+            <img
+              src={popup.image}
+              alt={popup.imageAlt[locale]}
+              onError={() => setImageFailed(true)}
+              className="block h-auto max-h-[78vh] w-auto max-w-[90vw] object-contain"
+            />
+          </a>
+        ) : hasVideo ? (
           <button
             type="button"
             onClick={(e) => {
