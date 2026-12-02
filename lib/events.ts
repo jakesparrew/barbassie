@@ -2,7 +2,7 @@
 import eventsData from "@/content/events.json"
 import type { Popup } from "./popup"
 
-export type EventStatus = "finished" | "upcoming"
+export type EventStatus = "finished" | "currently" | "upcoming"
 
 export type EventItem = {
   id: string
@@ -14,41 +14,50 @@ export type EventItem = {
   /** External link the poster opens, e.g. a sign-up form. */
   href?: string
   /**
-   * Pop-up only. Kept out of the carousel entirely — while it runs and after
-   * it ends — for one-off campaigns that should not become part of the
-   * venue's history.
+   * Drop out of the carousel once finished. For one-off campaigns that should
+   * show while they run but not join the venue's history afterwards.
    */
-  popupOnly?: boolean
+  hideWhenFinished?: boolean
   dateStart: string
   dateEnd: string
 }
 
 export const allEvents = eventsData as EventItem[]
 
-/** What the carousel shows: everything except pop-up-only campaigns. */
-export const carouselEvents = allEvents.filter((event) => !event.popupOnly)
-
 /**
- * Two states only: an event is "finished" once today is past its end date,
- * otherwise it is "upcoming". This means an event automatically moves to
- * "finished" the day after it ends — no manual flag to flip.
+ * What the carousel shows on a given day: everything except one-off campaigns
+ * that have already finished. Depends on the date, so it is a function rather
+ * than a constant.
  */
-export const getStatus = (event: EventItem, today: string): EventStatus =>
-  today > event.dateEnd ? "finished" : "upcoming"
+export const carouselEventsFor = (events: EventItem[], today: string): EventItem[] =>
+  events.filter((event) => !(event.hideWhenFinished && getStatus(event, today) === "finished"))
 
 /**
- * Index of the event to feature: the upcoming event that starts soonest.
- * When nothing is upcoming (everything has finished) we fall back to the most
- * recently finished event so the section is never empty. Returns -1 only for
- * an empty list.
+ * Date-driven, so an event moves between states on its own: "upcoming" before
+ * it starts, "currently" while it runs, "finished" the day after it ends.
+ */
+export const getStatus = (event: EventItem, today: string): EventStatus => {
+  if (today > event.dateEnd) return "finished"
+  if (today < event.dateStart) return "upcoming"
+  return "currently"
+}
+
+/**
+ * Index of the event to feature, in order of preference: one running right
+ * now, else the upcoming one that starts soonest, else the most recently
+ * finished so the section is never empty. Returns -1 only for an empty list.
  */
 export const featuredEventIndex = (events: EventItem[], today: string): number => {
+  let currentIdx = -1
   let nextIdx = -1
   let nextStart = ""
   let finishedIdx = -1
   let finishedEnd = ""
   events.forEach((event, i) => {
-    if (getStatus(event, today) === "upcoming") {
+    const status = getStatus(event, today)
+    if (status === "currently") {
+      if (currentIdx === -1) currentIdx = i
+    } else if (status === "upcoming") {
       if (nextIdx === -1 || event.dateStart < nextStart) {
         nextIdx = i
         nextStart = event.dateStart
@@ -58,6 +67,7 @@ export const featuredEventIndex = (events: EventItem[], today: string): number =
       finishedEnd = event.dateEnd
     }
   })
+  if (currentIdx !== -1) return currentIdx
   if (nextIdx !== -1) return nextIdx
   return finishedIdx
 }

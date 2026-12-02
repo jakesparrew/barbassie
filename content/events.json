@@ -55,8 +55,8 @@
     "subtitle": "Tribune × Bassie",
     "image": "/events/christmas-turkey.webp",
     "href": "https://docs.google.com/forms/d/e/1FAIpQLSdsQbSZaLA1k5QcWwcVyHVjnyTd8a91wQzPIL8UML5bUm7ESQ/viewform",
-    "popupOnly": true,
     "dateStart": "2026-12-01",
-    "dateEnd": "2026-12-17"
+    "dateEnd": "2026-12-17",
+    "hideWhenFinished": true
   }
 ]

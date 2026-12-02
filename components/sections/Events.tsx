@@ -5,7 +5,8 @@ import { useTranslations, useLocale } from "next-intl"
 import { todayBrussels } from "@/lib/dates"
 import { cn } from "@/lib/cn"
 import {
-  carouselEvents,
+  allEvents,
+  carouselEventsFor,
   getStatus,
   featuredEventIndex,
   eventToPopup,
@@ -23,7 +24,7 @@ const SWIPE_THRESHOLD = 70
 const DRAG_DETECT_THRESHOLD = 6
 
 /**
- * Events — 3D fan carousel of finished / upcoming Bassie campaigns.
+ * Events — 3D fan carousel of finished / current / upcoming Bassie campaigns.
  * Replaces the auto-opening Mexico popup with a section that the Happening
  * pill scrolls to. The center card is the next upcoming event; the arrows
  * navigate left (older) and right (newer).
@@ -33,9 +34,11 @@ export function Events() {
   const locale = useLocale()
   const today = todayBrussels()
 
-  // Auto-center on the next upcoming event (falls back to the most recently
-  // finished one when nothing is ahead).
-  const events = carouselEvents
+  // One-off campaigns drop out of the carousel once they have finished, so the
+  // list depends on today's date.
+  const events = useMemo(() => carouselEventsFor(allEvents, today), [today])
+  // Auto-center on whatever is running, else the next upcoming event (falls
+  // back to the most recently finished one when nothing is ahead).
   const initialIndex = useMemo(() => {
     const idx = featuredEventIndex(events, today)
     return idx >= 0 ? idx : 0
@@ -123,14 +126,16 @@ export function Events() {
       <div className="relative mx-auto mb-8 max-w-6xl px-4 md:mb-14 md:px-8">
         <div
           id="events-heading"
-          className="font-subtitle text-accent grid grid-cols-2 items-baseline gap-2 text-[10px] tracking-[0.22em] uppercase md:text-sm"
+          className="font-subtitle text-accent grid grid-cols-3 items-baseline gap-2 text-[10px] tracking-[0.22em] uppercase md:text-sm"
         >
-          {(["finished", "upcoming"] as const).map((status, idx) => (
+          {(["finished", "currently", "upcoming"] as const).map((status, idx) => (
             <span
               key={status}
               className={cn(
                 "transition-opacity duration-300",
-                idx === 0 ? "text-left" : "text-right",
+                idx === 0 && "text-left",
+                idx === 1 && "text-center",
+                idx === 2 && "text-right",
                 activeStatus === status ? "opacity-100" : "opacity-25"
               )}
             >
